@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import ServiceCard from "../../components/cards/ServiceCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { SERVICES } from "../../data/services";
+---
+
+<BaseLayout
+  title="Services"
+  description="Game development, virtual production, brand identity, web design, localization, dubbing, architecture visualization, and AI consulting."
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Nine disciplines, one point of contact."
+    description="Every engagement is staffed by people who ship. No hand-offs between strategy and execution."
+  />
+
+  <section class="container-cinematic pb-28 md:pb-40">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.map((service, index) => (
+        <ServiceCard service={service} index={index} />
+      ))}
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

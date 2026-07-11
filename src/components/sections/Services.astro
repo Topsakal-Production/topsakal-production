@@ -1,0 +1,29 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import ServiceCard from "../cards/ServiceCard.astro";
+import { SERVICES } from "../../data/services";
+
+const preview = SERVICES.slice(0, 6);
+---
+
+<section class="container-cinematic py-28 md:py-40" aria-labelledby="services-heading" id="services">
+  <div class="flex flex-col gap-16">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <SectionHeading
+        eyebrow="What we do"
+        title="Nine disciplines, one studio."
+        description="From gameplay systems to brand identity — each discipline is staffed by people who ship, not just consult."
+      />
+      <Button href="/services" variant="ghost" class="shrink-0">
+        All services
+      </Button>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {preview.map((service, index) => (
+        <ServiceCard service={service} index={index} />
+      ))}
+    </div>
+  </div>
+</section>

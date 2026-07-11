@@ -1,0 +1,41 @@
+---
+import Icon from "../ui/Icon.astro";
+import type { WorkProject } from "../../types";
+
+interface Props {
+  project: WorkProject;
+}
+
+const { project } = Astro.props;
+---
+
+<a
+  href={`/work/${project.slug}`}
+  data-reveal
+  data-reveal-group="work"
+  class="reveal group block"
+>
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface card-border">
+    <img
+      src={project.cover}
+      alt={`${project.title} — cover artwork`}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-cinematic)] group-hover:scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"></div>
+    <span
+      class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-background/60 backdrop-blur transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+    >
+      <Icon name="arrowUpRight" />
+    </span>
+  </div>
+
+  <div class="mt-6 flex items-start justify-between gap-4">
+    <div>
+      <h3 class="text-[var(--text-h3)]">{project.title}</h3>
+      <p class="mt-1 text-sm text-muted">{project.subtitle}</p>
+    </div>
+    <span class="whitespace-nowrap font-mono text-xs text-muted">{project.year}</span>
+  </div>
+</a>

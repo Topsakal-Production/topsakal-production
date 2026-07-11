@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import JournalCard from "../../components/cards/JournalCard.astro";
+import { getCollection } from "astro:content";
+import { estimateReadingTime } from "../../utils/format";
+
+const allPosts = await getCollection("journal", ({ data }) => !data.draft);
+const posts = allPosts
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((post) => ({
+    slug: post.id,
+    ...post.data,
+    readingTime: estimateReadingTime(post.body ?? ""),
+  }));
+
+const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
+---
+
+<BaseLayout
+  title="Journal"
+  description="Notes on engineering, design, and production from the Topsakal Production studio."
+>
+  <PageHeader
+    eyebrow="Journal"
+    title="Notes from inside production."
+    description="Short, specific write-ups — not marketing copy — on the systems and decisions behind our work."
+  />
+
+  <section class="container-cinematic pb-28 md:pb-40">
+    <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter by category">
+        {categories.map((category, i) => (
+          <button
+            type="button"
+            class="journal-filter rounded-full border card-border px-4 py-2 font-mono text-xs text-muted transition-colors duration-300 aria-selected:bg-text aria-selected:text-background aria-selected:border-text"
+            data-category={category}
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <label class="relative w-full md:w-72">
+        <span class="sr-only">Search journal</span>
+        <input
+          id="journal-search"
+          type="search"
+          placeholder="Search articles…"
+          class="w-full rounded-full border card-border bg-surface px-5 py-2.5 text-sm text-text placeholder:text-muted focus:border-text/60"
+        />
+      </label>
+    </div>
+
+    <div id="journal-list">
+      {posts.map((post) => (
+        <div data-journal-item data-category={post.category} data-title={post.title.toLowerCase()}>
+          <JournalCard
+            slug={post.slug}
+            title={post.title}
+            description={post.description}
+            date={post.date}
+            category={post.category}
+            readingTime={post.readingTime}
+          />
+        </div>
+      ))}
+    </div>
+
+    <p id="journal-empty" class="hidden py-16 text-center text-sm text-muted">
+      No articles match your search.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  function initJournalControls() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".journal-filter");
+    const search = document.getElementById("journal-search") as HTMLInputElement | null;
+    const items = document.querySelectorAll<HTMLElement>("[data-journal-item]");
+    const empty = document.getElementById("journal-empty");
+
+    let activeCategory = "All";
+
+    function applyFilters() {
+      const query = (search?.value ?? "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const matchesCategory = activeCategory === "All" || item.dataset.category === activeCategory;
+        const matchesSearch = !query || (item.dataset.title ?? "").includes(query);
+        const show = matchesCategory && matchesSearch;
+        item.style.display = show ? "" : "none";
+        if (show) visibleCount += 1;
+      });
+
+      empty?.classList.toggle("hidden", visibleCount !== 0);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        button.setAttribute("aria-selected", "true");
+        activeCategory = button.dataset.category ?? "All";
+        applyFilters();
+      });
+    });
+
+    search?.addEventListener("input", applyFilters);
+  }
+
+  initJournalControls();
+  document.addEventListener("astro:page-load", initJournalControls);
+</script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://topsakalproduction.com/sitemap-index.xml

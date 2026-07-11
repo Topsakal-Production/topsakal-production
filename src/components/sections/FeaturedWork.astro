@@ -1,0 +1,57 @@
+---
+import Icon from "../ui/Icon.astro";
+import Button from "../ui/Button.astro";
+import { FEATURED_PROJECT } from "../../data/work";
+
+const project = FEATURED_PROJECT;
+---
+
+<section class="py-28 md:py-40" aria-labelledby="featured-work-heading">
+  <div class="container-cinematic flex flex-col gap-10">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <div class="flex flex-col gap-5">
+        <span data-reveal class="reveal font-mono text-xs uppercase tracking-[0.25em] text-muted">
+          Featured Project
+        </span>
+        <h2 data-reveal class="reveal text-[var(--text-display)]">{project.title}</h2>
+        <p data-reveal class="reveal max-w-lg text-muted">{project.subtitle}</p>
+      </div>
+      <Button href={`/work/${project.slug}`} class="shrink-0">
+        View project
+      </Button>
+    </div>
+  </div>
+
+  <div class="container-cinematic mt-14">
+    <a
+      href={`/work/${project.slug}`}
+      data-reveal
+      class="reveal group relative block aspect-[16/9] overflow-hidden rounded-3xl card-border bg-surface"
+      aria-label={`View ${project.title} case study`}
+    >
+      <img
+        src={project.cover}
+        alt={`${project.title} — hero artwork`}
+        loading="lazy"
+        decoding="async"
+        data-parallax
+        data-parallax-speed="0.08"
+        class="h-full w-full scale-110 object-cover transition-transform duration-700 ease-[var(--ease-cinematic)] group-hover:scale-115"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent"></div>
+
+      <div class="absolute bottom-0 left-0 flex w-full items-end justify-between gap-6 p-8 md:p-12">
+        <div class="flex flex-wrap gap-2">
+          {project.technologies.slice(0, 3).map((tech) => (
+            <span class="rounded-full border border-white/15 bg-background/40 px-3 py-1 font-mono text-[11px] backdrop-blur">
+              {tech}
+            </span>
+          ))}
+        </div>
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-text text-background transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
+          <Icon name="arrowUpRight" />
+        </span>
+      </div>
+    </a>
+  </div>
+</section>

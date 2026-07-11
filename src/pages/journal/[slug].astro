@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import JournalCard from "../../components/cards/JournalCard.astro";
+import { getCollection, render } from "astro:content";
+import { formatDate, estimateReadingTime } from "../../utils/format";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("journal", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const allPosts = await getCollection("journal", ({ data }) => !data.draft);
+const related = allPosts
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 2);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article">
+  <article class="container-cinematic pt-40 pb-20 md:pt-48">
+    <a href="/journal" data-reveal class="reveal font-mono text-xs text-muted transition-colors hover:text-text">
+      ← Journal
+    </a>
+
+    <header class="mt-8 flex flex-col gap-6">
+      <div class="flex items-center gap-3 font-mono text-xs text-muted">
+        <span>{post.data.category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date.toISOString())}</time>
+        <span aria-hidden="true">·</span>
+        <span>{estimateReadingTime(post.body ?? "")}</span>
+      </div>
+      <h1 data-reveal class="reveal max-w-3xl text-[var(--text-display)] text-balance">
+        {post.data.title}
+      </h1>
+      <p data-reveal class="reveal max-w-xl text-lg text-muted">{post.data.description}</p>
+    </header>
+
+    <div
+      data-reveal
+      class="reveal prose prose-invert mt-16 max-w-2xl prose-p:leading-relaxed prose-p:text-muted prose-headings:font-display"
+    >
+      <Content />
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="container-cinematic pb-28 md:pb-40">
+      <h2 class="mb-8 text-[var(--text-h2)]">Related articles</h2>
+      <div class="flex flex-col">
+        {related.map((r) => (
+          <JournalCard
+            slug={r.id}
+            title={r.data.title}
+            description={r.data.description}
+            date={r.data.date}
+            category={r.data.category}
+            readingTime={estimateReadingTime(r.body ?? "")}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <ContactCta />
+</BaseLayout>

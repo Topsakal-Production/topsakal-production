@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  class?: string;
+  showArrow?: boolean;
+  type?: "button" | "submit";
+}
+
+const {
+  href,
+  variant = "primary",
+  class: className = "",
+  showArrow = true,
+  type = "button",
+} = Astro.props;
+
+const base =
+  "group inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-medium tracking-tight transition-all duration-500 ease-[var(--ease-out-soft)]";
+
+const variants: Record<string, string> = {
+  primary:
+    "bg-text text-background hover:gap-4 hover:bg-white",
+  ghost:
+    "border card-border text-text hover:border-text/60 hover:gap-4",
+};
+
+const classes = `${base} ${variants[variant]} ${className}`;
+const Tag = href ? "a" : "button";
+---
+
+<Tag class={classes} href={href} type={href ? undefined : type}>
+  <slot />
+  {showArrow && (
+    <Icon
+      name="arrowUpRight"
+      class="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    />
+  )}
+</Tag>

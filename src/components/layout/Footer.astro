@@ -1,0 +1,57 @@
+---
+import { NAV_LINKS, SOCIAL_LINKS } from "../../data/nav";
+import Icon from "../ui/Icon.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t card-border">
+  <div class="container-cinematic flex flex-col gap-16 py-20">
+    <div class="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+      <h3 class="max-w-xl text-[var(--text-h2)] text-balance">
+        Have a world worth building?
+      </h3>
+      <a
+        href="/contact"
+        class="group inline-flex w-fit items-center gap-2.5 rounded-full bg-text px-6 py-3 text-sm font-medium text-background transition-all duration-500 hover:gap-4"
+      >
+        Start a conversation
+        <Icon name="arrowUpRight" class="h-4 w-4" aria-hidden={true} />
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-8 border-t card-border pt-10 md:flex-row md:items-center md:justify-between">
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-8 gap-y-3">
+          {NAV_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-muted transition-colors hover:text-text">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <ul class="flex items-center gap-5">
+        {SOCIAL_LINKS.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="text-muted transition-colors hover:text-text"
+              rel="me noopener noreferrer"
+              target={social.icon === "email" ? undefined : "_blank"}
+            >
+              <Icon name={social.icon} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="font-mono text-xs text-muted">
+      © {year} Topsakal Production. All rights reserved.
+    </p>
+  </div>
+</footer>

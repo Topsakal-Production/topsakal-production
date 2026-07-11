@@ -1,0 +1,16 @@
+{
+  "name": "Topsakal Production",
+  "short_name": "Topsakal",
+  "description": "Creative technology studio building games, worlds, and digital experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

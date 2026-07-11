@@ -1,0 +1,92 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import SeoHead from "../components/layout/SeoHead.astro";
+import GrainOverlay from "../components/effects/GrainOverlay.astro";
+import CursorGlow from "../components/effects/CursorGlow.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+}
+
+const {
+  title,
+  description = "TOPSAKAL PRODUCTION is a creative technology studio building games, worlds, and digital experiences.",
+  image,
+  type = "website",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Preconnect kept empty on purpose: fonts are self-hosted via next-font-style
+         pattern (see public/fonts) so no third-party font request is made. -->
+
+    <SeoHead title={title} description={description} image={image} type={type} />
+    <ClientRouter />
+
+    <style>
+      /* Font-face declarations. Files are placeholders in public/fonts —
+         swap in real woff2 binaries before shipping; format kept as
+         variable fonts to minimize request count. */
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/fonts/space-grotesk-variable.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("/fonts/inter-variable.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("/fonts/jetbrains-mono-variable.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+    </style>
+  </head>
+  <body>
+    <GrainOverlay />
+    <CursorGlow />
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initSmoothScroll } from "../lib/smoothScroll";
+      import { initScrollReveal, initHeaderScrollState, initParallax, refreshScrollTrigger } from "../lib/scrollReveal";
+
+      function boot() {
+        initSmoothScroll();
+        initHeaderScrollState();
+        initScrollReveal();
+        initParallax();
+        // ScrollTrigger measurements can be stale right after route swaps.
+        requestAnimationFrame(() => refreshScrollTrigger());
+      }
+
+      boot();
+      // Re-run setup after every Astro View Transitions navigation so
+      // reveal/parallax/header state work identically on every page.
+      document.addEventListener("astro:page-load", boot);
+    </script>
+  </body>
+</html>

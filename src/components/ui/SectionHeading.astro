@@ -1,0 +1,31 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  class?: string;
+}
+
+const { eyebrow, title, description, align = "left", class: className = "" } = Astro.props;
+const alignClass = align === "center" ? "text-center items-center mx-auto" : "text-left items-start";
+---
+
+<div class={`flex flex-col gap-5 ${alignClass} ${className}`} data-reveal-group="heading">
+  {eyebrow && (
+    <span
+      data-reveal
+      class="reveal font-mono text-xs uppercase tracking-[0.25em] text-muted"
+    >
+      {eyebrow}
+    </span>
+  )}
+  <h2 data-reveal class="reveal text-[var(--text-h1)] text-balance">
+    {title}
+  </h2>
+  {description && (
+    <p data-reveal class="reveal max-w-xl text-base text-muted leading-relaxed">
+      {description}
+    </p>
+  )}
+</div>

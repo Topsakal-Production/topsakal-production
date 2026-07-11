@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import LabCard from "../../components/cards/LabCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { LAB_EXPERIMENTS } from "../../data/labs";
+
+const categories = ["All", ...Array.from(new Set(LAB_EXPERIMENTS.map((e) => e.category)))];
+---
+
+<BaseLayout
+  title="Labs"
+  description="Experiments in shaders, AI, procedural systems, tools, and research from Topsakal Production."
+>
+  <PageHeader
+    eyebrow="Labs"
+    title="Where ideas get tested before they become products."
+    description="Not everything here ships. That's the point — labs is where risk lives so production doesn't have to carry it."
+  />
+
+  <section class="container-cinematic pb-28 md:pb-40">
+    <div
+      id="labs-filters"
+      class="mb-10 flex flex-wrap gap-2"
+      role="tablist"
+      aria-label="Filter experiments by category"
+    >
+      {categories.map((category, i) => (
+        <button
+          type="button"
+          class="lab-filter rounded-full border card-border px-4 py-2 font-mono text-xs text-muted transition-colors duration-300 aria-selected:bg-text aria-selected:text-background aria-selected:border-text"
+          data-category={category}
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <div id="labs-grid" class="grid gap-5 md:grid-cols-3">
+      {LAB_EXPERIMENTS.map((experiment) => (
+        <div data-lab-item data-category={experiment.category}>
+          <LabCard experiment={experiment} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>
+
+<script>
+  function initLabFilters() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".lab-filter");
+    const items = document.querySelectorAll<HTMLElement>("[data-lab-item]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        button.setAttribute("aria-selected", "true");
+
+        const category = button.dataset.category;
+        items.forEach((item) => {
+          const show = category === "All" || item.dataset.category === category;
+          item.style.display = show ? "" : "none";
+        });
+      });
+    });
+  }
+
+  initLabFilters();
+  document.addEventListener("astro:page-load", initLabFilters);
+</script>

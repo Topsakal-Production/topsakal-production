@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+
+const pillars = [
+  {
+    title: "Mission",
+    text: "Build technically sound, visually considered digital work — games, tools, and sites that hold up under scrutiny.",
+  },
+  {
+    title: "Vision",
+    text: "A studio small enough to stay hands-on with every project, and disciplined enough to work like a much larger one.",
+  },
+  {
+    title: "Manifesto",
+    text: "Restraint is a design decision. We'd rather ship one considered detail than ten decorative ones.",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="The mission, vision, and story behind Topsakal Production, a creative technology studio."
+>
+  <PageHeader
+    eyebrow="About"
+    title="A studio built around systems thinking and craft."
+    description="Topsakal Production began as a single game project and grew into a small studio working across game development, virtual production, and design."
+  />
+
+  <section class="container-cinematic pb-28 md:pb-40">
+    <div class="grid gap-8 md:grid-cols-3">
+      {pillars.map((pillar) => (
+        <div data-reveal data-reveal-group="pillars" class="reveal card-border rounded-2xl bg-surface p-8">
+          <h2 class="text-lg">{pillar.title}</h2>
+          <p class="mt-4 text-sm leading-relaxed text-muted">{pillar.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-cinematic grid gap-16 pb-28 md:grid-cols-2 md:pb-40">
+    <div>
+      <h2 data-reveal class="reveal text-[var(--text-h2)]">Our story</h2>
+    </div>
+    <div class="flex flex-col gap-6">
+      <p data-reveal class="reveal text-lg leading-relaxed text-muted">
+        The studio's first serious technical project was THE DOOR, a
+        single-player game built in Unreal Engine 5 — a testbed for the
+        systems thinking, combat architecture, and animation pipelines that
+        now inform every project we take on.
+      </p>
+      <p data-reveal class="reveal text-lg leading-relaxed text-muted">
+        That same discipline — data-first design, careful iteration, and a
+        refusal to ship anything half-explained — now shapes our approach to
+        brand, web, and production work outside of games as well.
+      </p>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

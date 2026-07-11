@@ -1,0 +1,36 @@
+---
+import type { LabExperiment } from "../../types";
+
+interface Props {
+  experiment: LabExperiment;
+}
+
+const { experiment } = Astro.props;
+
+const statusStyles: Record<LabExperiment["status"], string> = {
+  active: "text-text",
+  concept: "text-muted",
+  archived: "text-muted",
+};
+---
+
+<article
+  data-reveal
+  data-reveal-group="labs"
+  class="reveal card-border flex flex-col justify-between gap-6 rounded-2xl p-7 transition-colors duration-500 hover:bg-surface"
+>
+  <div class="flex items-center justify-between">
+    <span class="rounded-full border card-border px-3 py-1 font-mono text-[11px] text-muted">
+      {experiment.category}
+    </span>
+    <span class={`flex items-center gap-1.5 font-mono text-[11px] ${statusStyles[experiment.status]}`}>
+      <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+      {experiment.status}
+    </span>
+  </div>
+
+  <div>
+    <h3 class="text-lg">{experiment.title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-muted">{experiment.description}</p>
+  </div>
+</article>

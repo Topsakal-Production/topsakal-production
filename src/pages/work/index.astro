@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import ProjectCard from "../../components/cards/ProjectCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { WORK_PROJECTS } from "../../data/work";
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected projects from Topsakal Production, including THE DOOR — a single-player game built in Unreal Engine 5."
+>
+  <PageHeader
+    eyebrow="Work"
+    title="Projects we've shipped and worlds we're still building."
+  />
+
+  <section class="container-cinematic pb-28 md:pb-40">
+    <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+      {WORK_PROJECTS.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

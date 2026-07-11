@@ -1,0 +1,75 @@
+---
+import Icon from "../ui/Icon.astro";
+---
+
+<section class="relative flex min-h-screen flex-col justify-between overflow-hidden pt-32 pb-16">
+  <!-- Ambient animated background: two soft gradient blobs, GPU-cheap -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="hero-glow hero-glow-a"></div>
+    <div class="hero-glow hero-glow-b"></div>
+  </div>
+
+  <div class="container-cinematic flex flex-1 flex-col justify-center gap-10">
+    <span data-reveal class="reveal font-mono text-xs uppercase tracking-[0.3em] text-muted">
+      Creative Technology Studio
+    </span>
+
+    <h1 class="flex flex-col leading-[0.95] text-[var(--text-hero)]">
+      <span data-reveal class="reveal overflow-hidden">TOPSAKAL</span>
+      <span data-reveal class="reveal text-gradient overflow-hidden">PRODUCTION</span>
+    </h1>
+
+    <p data-reveal class="reveal max-w-xl text-lg text-muted md:text-xl">
+      We build stories, worlds and digital experiences — from real-time game
+      systems to the sites that introduce them.
+    </p>
+
+    <div data-reveal class="reveal flex flex-wrap items-center gap-4 pt-2">
+      <a
+        href="/work"
+        class="group inline-flex items-center gap-2.5 rounded-full bg-text px-7 py-3.5 text-sm font-medium text-background transition-all duration-500 hover:gap-4"
+      >
+        See our work
+        <Icon name="arrowUpRight" class="h-4 w-4" />
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2.5 rounded-full border card-border px-7 py-3.5 text-sm font-medium text-text transition-colors duration-500 hover:border-text/60"
+      >
+        Start a project
+      </a>
+    </div>
+  </div>
+
+  <div class="container-cinematic flex items-center justify-between">
+    <p class="max-w-xs text-xs text-muted">
+      Scroll to explore services, featured work, and studio experiments.
+    </p>
+    <div class="flex flex-col items-center gap-2 text-muted">
+      <Icon name="scroll" class="h-5 w-5 animate-bounce" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-glow {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px;
+    max-height: 900px;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.16;
+  }
+  .hero-glow-a {
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, #ffffff, transparent 70%);
+  }
+  .hero-glow-b {
+    bottom: -20%;
+    right: -10%;
+    background: radial-gradient(circle, #8e8e8e, transparent 70%);
+  }
+</style>

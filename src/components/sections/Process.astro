@@ -1,0 +1,42 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const steps = [
+  {
+    n: "01",
+    title: "Discover",
+    text: "We start by understanding the world you're building and the constraints it lives inside.",
+  },
+  {
+    n: "02",
+    title: "Architect",
+    text: "Systems, content pipelines, and visual language are designed together, not in isolation.",
+  },
+  {
+    n: "03",
+    title: "Build",
+    text: "Iterative production with playable milestones — you always have something to react to.",
+  },
+  {
+    n: "04",
+    title: "Ship & Support",
+    text: "Launch is the beginning of the support relationship, not the end of the engagement.",
+  },
+];
+---
+
+<section class="container-cinematic py-28 md:py-40" aria-labelledby="process-heading">
+  <div class="flex flex-col gap-16">
+    <SectionHeading eyebrow="Process" title="How an engagement actually runs." align="left" />
+
+    <ol class="grid gap-x-8 gap-y-14 md:grid-cols-4">
+      {steps.map((step) => (
+        <li data-reveal data-reveal-group="process" class="reveal flex flex-col gap-4 border-t card-border pt-6">
+          <span class="font-mono text-xs text-muted">{step.n}</span>
+          <h3 class="text-lg">{step.title}</h3>
+          <p class="text-sm leading-relaxed text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
