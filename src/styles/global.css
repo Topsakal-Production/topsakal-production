@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TOPSAKAL PRODUCTION — Design Tokens
+   Cinematic, minimal, dark. All color/spacing/motion tokens live here so the
+   rest of the codebase (Tailwind utilities + components) stays consistent.
+   ========================================================================== */
+
+@theme {
+  /* Color system */
+  --color-background: #090909;
+  --color-surface: #111111;
+  --color-surface-2: #161616;
+  --color-text: #f5f5f5;
+  --color-muted: #8e8e8e;
+  --color-border: #222222;
+  --color-accent-from: #eaeaea;
+  --color-accent-to: #6f6f6f;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-body: "Inter", "Inter Fallback", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+
+  /* Fluid type scale (clamp: min, preferred, max) */
+  --text-hero: clamp(3rem, 10vw, 9rem);
+  --text-display: clamp(2.25rem, 6vw, 5rem);
+  --text-h1: clamp(2rem, 4.2vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 2.8vw, 2.25rem);
+  --text-h3: clamp(1.125rem, 1.6vw, 1.5rem);
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.4s;
+  --duration-base: 0.8s;
+  --duration-slow: 1.4s;
+
+  /* Layout */
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-grain: grain 8s steps(8) infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--color-background);
+    color-scheme: dark;
+    scroll-behavior: auto; /* Lenis takes over smooth scrolling */
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  html.lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 999px;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-text);
+    outline-offset: 4px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+}
+
+@layer utilities {
+  .container-cinematic {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, var(--color-accent-from), var(--color-accent-to));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Reveal-on-scroll base state; GSAP flips these via .is-visible */
+  .reveal {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--duration-slow) var(--ease-cinematic),
+      transform var(--duration-slow) var(--ease-cinematic);
+  }
+
+  .card-border {
+    border: 1px solid var(--color-border);
+  }
+
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: var(--animate-grain);
+  }
+
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1%, -2%); }
+    20% { transform: translate(2%, 1%); }
+    30% { transform: translate(-3%, 2%); }
+    40% { transform: translate(1%, -1%); }
+    50% { transform: translate(-2%, 3%); }
+    60% { transform: translate(3%, 0); }
+    70% { transform: translate(-1%, 2%); }
+    80% { transform: translate(2%, -2%); }
+    90% { transform: translate(-2%, -1%); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    animation: var(--animate-marquee);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
