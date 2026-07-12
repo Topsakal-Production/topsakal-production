@@ -13,5 +13,5 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: "Github", href: "https://github.com/topsakalproduction", icon: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/company/topsakalproduction", icon: "linkedin" },
   { label: "Instagram", href: "https://instagram.com/topsakalproduction", icon: "instagram" },
-  { label: "Email", href: "mailto:hello@topsakalproduction.com", icon: "email" },
+  { label: "Email", href: "mailto:info@topsakalproduction", icon: "email" },
 ];
