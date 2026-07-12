@@ -5,7 +5,7 @@ import ContactCta from "../../components/sections/ContactCta.astro";
 import { WORK_PROJECTS } from "../../data/work";
 
 export function getStaticPaths() {
-  return WORK_PROJECTS.map((project) => ({
+  return WORK_PROJECTS.filter((project) => project.slug !== "the-door").map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));

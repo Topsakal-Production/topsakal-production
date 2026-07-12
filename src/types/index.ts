@@ -17,11 +17,13 @@ export interface SocialLink {
 }
 
 export interface Service {
+  id: string;
   slug: string;
   title: string;
+  shortDescription: string;
   description: string;
+  features: string[];
   icon: string; // icon key, resolved by <Icon />
-  tags: string[];
 }
 
 export interface WorkProject {

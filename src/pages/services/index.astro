@@ -1,28 +1,108 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/sections/PageHeader.astro";
-import ServiceCard from "../../components/cards/ServiceCard.astro";
 import ContactCta from "../../components/sections/ContactCta.astro";
-import { SERVICES } from "../../data/services";
+import Icon from "../../components/ui/Icon.astro";
+import { services } from "../../data/services";
 ---
 
 <BaseLayout
   title="Services"
-  description="Game development, virtual production, brand identity, web design, localization, dubbing, architecture visualization, and AI consulting."
+  description="Game development, virtual production, brand identity, website development, localization, voice-over and dubbing, creative direction, and AI solutions — from Topsakal Production."
 >
   <PageHeader
     eyebrow="Services"
-    title="Nine disciplines, one point of contact."
-    description="Every engagement is staffed by people who ship. No hand-offs between strategy and execution."
+    title="Eight disciplines, one studio."
+    description="Every engagement is staffed by people who ship. No hand-offs between strategy and execution, no discipline treated as an afterthought."
   />
 
   <section class="container-cinematic pb-28 md:pb-40">
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {SERVICES.map((service, index) => (
-        <ServiceCard service={service} index={index} />
+      {services.map((service, index) => (
+        <article
+          data-reveal
+          data-reveal-group="services"
+          class="service-card reveal group relative flex flex-col gap-8 overflow-hidden rounded-2xl card-border bg-surface p-8 transition-colors duration-500 ease-[var(--ease-out-soft)] hover:bg-surface-2"
+        >
+          <!-- Ambient hover glow, purely decorative, GPU-cheap -->
+          <div
+            class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-text opacity-0 blur-[90px] transition-opacity duration-700 ease-[var(--ease-out-soft)] group-hover:opacity-[0.06]"
+            aria-hidden="true"
+          >
+          </div>
+
+          <div class="relative flex items-center justify-between">
+            <span class="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full border card-border text-text transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5 group-hover:rotate-12"
+            >
+              <Icon name={service.icon} />
+            </span>
+          </div>
+
+          <div class="relative flex flex-col gap-3">
+            <h2 class="text-[var(--text-h3)]">{service.title}</h2>
+            <p class="text-sm leading-relaxed text-muted">{service.shortDescription}</p>
+          </div>
+
+          <!-- Expanded content: clipped to zero height, unfolds on hover/focus -->
+          <div class="service-card-reveal relative grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[var(--ease-out-soft)] group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
+            <div class="min-h-0 overflow-hidden">
+              <p class="border-t card-border pt-5 text-sm leading-relaxed text-muted">
+                {service.description}
+              </p>
+            </div>
+          </div>
+
+          <ul class="relative mt-auto flex flex-col gap-2.5 border-t card-border pt-5">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-2.5 text-xs text-muted">
+                <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-text/50"></span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={`/contact?service=${service.slug}`}
+            class="relative inline-flex items-center gap-2 self-start font-mono text-xs text-text opacity-80 transition-all duration-300 hover:gap-3 hover:opacity-100"
+          >
+            Enquire
+            <Icon name="arrowUpRight" class="h-3.5 w-3.5" />
+          </a>
+        </article>
       ))}
     </div>
   </section>
 
   <ContactCta />
 </BaseLayout>
+
+<style>
+  .service-card {
+    transform: translateY(0);
+    transition:
+      background-color 0.5s var(--ease-out-soft),
+      border-color 0.5s var(--ease-out-soft),
+      transform 0.5s var(--ease-out-soft),
+      box-shadow 0.5s var(--ease-out-soft);
+  }
+
+  .service-card:hover,
+  .service-card:focus-within {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--color-text) 25%, var(--color-border));
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .service-card-reveal {
+      transition: none !important;
+      transform: none !important;
+    }
+    .service-card-reveal {
+      grid-template-rows: 1fr !important;
+    }
+  }
+</style>

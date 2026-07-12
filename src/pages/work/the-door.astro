@@ -1,0 +1,303 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import Button from "../../components/ui/Button.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+
+const features = [
+  {
+    icon: "book",
+    title: "Narrative Experience",
+    description:
+      "A story told through environment, terminals, and consequence rather than exposition — the world explains itself to players willing to look closely.",
+  },
+  {
+    icon: "compass",
+    title: "Exploration",
+    description:
+      "Every locked door and gated terminal is a small negotiation between curiosity and caution, rewarding players who take the long way round.",
+  },
+  {
+    icon: "sword",
+    title: "Combat",
+    description:
+      "Elemental, systems-driven combat with fire and freeze damage types, stacking status effects, and enemies that read as reactive, not scripted.",
+  },
+  {
+    icon: "cloud",
+    title: "Atmospheric World",
+    description:
+      "Lighting, fog, and sound design built to make silence feel loaded — the space is as much a character as anything that moves through it.",
+  },
+  {
+    icon: "waveform",
+    title: "Original Soundtrack",
+    description:
+      "A score composed alongside the level design itself, so tension and release in the music track the pacing of the world in real time.",
+  },
+];
+
+const technologies = ["Unreal Engine 5", "Blueprint", "C++", "Niagara", "Lumen", "Nanite"];
+
+const gallery = [
+  "/images/work/the-door/gallery-01.jpg",
+  "/images/work/the-door/gallery-02.jpg",
+  "/images/work/the-door/gallery-03.jpg",
+  "/images/work/the-door/gallery-04.jpg",
+  "/images/work/the-door/gallery-05.jpg",
+  "/images/work/the-door/gallery-06.jpg",
+];
+
+const timeline = [
+  {
+    date: "Q1 2024",
+    title: "Concept & Prototyping",
+    description: "Core premise, movement feel, and the first playable puzzle-door loop.",
+  },
+  {
+    date: "Q3 2024",
+    title: "Core Systems",
+    description: "Drones, terminals, and locked-door logic built out into a repeatable content pipeline.",
+  },
+  {
+    date: "Q1 2025",
+    title: "Combat & Elemental Systems",
+    description: "Health, status-effect, and elemental damage systems layered onto the existing world.",
+  },
+  {
+    date: "Q3 2025",
+    title: "Animation & Presentation Pass",
+    description: "Retargeted character pipeline, weapon animation, and combat feel refinement.",
+  },
+  {
+    date: "In Progress",
+    title: "Vertical Slice",
+    description: "Bringing exploration, combat, and narrative systems together into one continuous sequence.",
+  },
+];
+---
+
+<BaseLayout
+  title="THE DOOR"
+  description="THE DOOR is Topsakal Production's flagship title — a narrative sci-fi game built in Unreal Engine 5, currently in development."
+  image="/images/work/the-door/cover.jpg"
+  type="article"
+>
+  <!-- ============================== HERO ============================== -->
+  <section class="relative overflow-hidden pt-40 pb-20 md:pt-48 md:pb-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+    </div>
+
+    <div class="container-cinematic flex flex-col gap-10">
+      <div data-reveal class="reveal flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border card-border bg-surface px-4 py-1.5 font-mono text-xs text-muted">
+          <span class="h-1.5 w-1.5 rounded-full bg-text/70"></span>
+          In Development
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border card-border bg-surface px-4 py-1.5 font-mono text-xs text-muted">
+          <Icon name="cpu" class="h-3.5 w-3.5" />
+          Unreal Engine 5
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <span data-reveal class="reveal font-mono text-xs uppercase tracking-[0.3em] text-muted">
+          Narrative Sci-Fi Game
+        </span>
+        <h1 data-reveal class="reveal text-[var(--text-hero)] leading-[0.92]">THE DOOR</h1>
+        <p data-reveal class="reveal max-w-xl text-lg text-muted md:text-xl">
+          Topsakal Production's flagship title — a single-player experience about
+          what waits on the other side, and what it costs to find out.
+        </p>
+      </div>
+
+      <div data-reveal class="reveal flex flex-wrap items-center gap-4 pt-2">
+        <Button href="/contact?interest=the-door" showArrow={false}>Wishlist</Button>
+        <a
+          href="#overview"
+          class="inline-flex items-center gap-2.5 rounded-full border card-border px-7 py-3.5 text-sm font-medium text-text transition-colors duration-500 hover:border-text/60"
+        >
+          Learn More
+          <Icon name="chevronDown" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== OVERVIEW ============================== -->
+  <section id="overview" class="container-cinematic scroll-mt-24 py-20 md:py-32">
+    <div class="grid gap-16 md:grid-cols-2">
+      <SectionHeading eyebrow="Overview" title="A door is just a decision with a hinge." />
+      <div class="flex flex-col gap-6">
+        <p data-reveal class="reveal text-lg leading-relaxed text-muted">
+          THE DOOR follows a lone protagonist navigating a facility that no
+          longer answers to anyone — drones patrol on old routines, terminals
+          gatekeep rooms that may or may not want to be found, and every
+          threshold asks the same quiet question: is it worth what's inside.
+        </p>
+        <p data-reveal class="reveal text-lg leading-relaxed text-muted">
+          We're building it as a systems-first game rather than a scripted
+          one — exploration, puzzle logic, and an emerging combat layer all
+          share the same underlying rules, so the world feels consistent even
+          as the threat inside it grows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURES ============================== -->
+  <section class="container-cinematic py-20 md:py-32" aria-labelledby="features-heading">
+    <div class="flex flex-col gap-16">
+      <SectionHeading eyebrow="Features" title="Built on five pillars." align="left" />
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <article
+            data-reveal
+            data-reveal-group="features"
+            class="feature-card reveal group relative flex flex-col gap-6 rounded-2xl card-border bg-surface p-8 transition-colors duration-500 ease-[var(--ease-out-soft)] hover:bg-surface-2"
+          >
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full border card-border text-text transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5 group-hover:rotate-12"
+            >
+              <Icon name={feature.icon} />
+            </span>
+            <div class="flex flex-col gap-3">
+              <h3 class="text-lg">{feature.title}</h3>
+              <p class="text-sm leading-relaxed text-muted">{feature.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TECHNOLOGY ============================== -->
+  <section class="container-cinematic py-20 md:py-32" aria-labelledby="tech-heading">
+    <div class="flex flex-col gap-12">
+      <SectionHeading eyebrow="Technology" title="Built on Unreal Engine 5." align="left" />
+      <ul class="flex flex-wrap gap-3">
+        {technologies.map((tech) => (
+          <li
+            data-reveal
+            data-reveal-group="tech"
+            class="reveal group inline-flex items-center gap-2.5 rounded-full border card-border bg-surface px-5 py-3 font-mono text-sm text-text transition-all duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:border-text/50 hover:bg-surface-2"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-text/60 transition-colors duration-500 group-hover:bg-text"></span>
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== GALLERY ============================== -->
+  <section class="container-cinematic py-20 md:py-32" aria-labelledby="gallery-heading">
+    <div class="flex flex-col gap-12">
+      <SectionHeading eyebrow="Gallery" title="Fragments from the build." align="left" />
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+        {gallery.map((src, i) => (
+          <div
+            data-reveal
+            data-reveal-group="gallery"
+            class={`reveal group overflow-hidden rounded-2xl card-border bg-surface ${
+              i === 0 ? "col-span-2 aspect-[16/9] md:col-span-2 md:row-span-2 md:aspect-auto" : "aspect-square"
+            }`}
+          >
+            <img
+              src={src}
+              alt={`THE DOOR — screenshot ${i + 1}`}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-cinematic)] group-hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DEVELOPMENT JOURNEY ============================== -->
+  <section class="container-cinematic py-20 md:py-32" aria-labelledby="journey-heading">
+    <div class="flex flex-col gap-16">
+      <SectionHeading
+        eyebrow="Development Journey"
+        title="From first prototype to vertical slice."
+        align="left"
+      />
+
+      <ol class="relative flex flex-col gap-12 border-l card-border pl-8 md:pl-12">
+        {timeline.map((milestone) => (
+          <li data-reveal data-reveal-group="timeline" class="reveal relative">
+            <span
+              class="absolute -left-[calc(2rem+5px)] top-1.5 h-2.5 w-2.5 rounded-full bg-text md:-left-[calc(3rem+5px)]"
+              aria-hidden="true"
+            ></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">{milestone.date}</span>
+            <h3 class="mt-3 text-xl">{milestone.title}</h3>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">{milestone.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== CTA ============================== -->
+  <section class="container-cinematic py-20 md:py-32" aria-labelledby="door-cta-heading">
+    <div class="flex flex-col items-start gap-10 rounded-3xl card-border bg-surface p-10 md:p-20">
+      <span data-reveal class="reveal font-mono text-xs uppercase tracking-[0.25em] text-muted">
+        Interested in our work?
+      </span>
+      <h2 data-reveal class="reveal max-w-3xl text-[var(--text-display)] text-balance">
+        Let's build something extraordinary.
+      </h2>
+      <div data-reveal class="reveal flex flex-wrap gap-4">
+        <Button href="/contact">Start a conversation</Button>
+        <Button href="/work" variant="ghost">See more work</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-glow {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px;
+    max-height: 900px;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.16;
+  }
+  .hero-glow-a {
+    top: -15%;
+    left: -10%;
+    background: radial-gradient(circle, #ffffff, transparent 70%);
+  }
+  .hero-glow-b {
+    bottom: -25%;
+    right: -10%;
+    background: radial-gradient(circle, #8e8e8e, transparent 70%);
+  }
+
+  .feature-card {
+    transition:
+      background-color 0.5s var(--ease-out-soft),
+      transform 0.5s var(--ease-out-soft),
+      border-color 0.5s var(--ease-out-soft);
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--color-text) 25%, var(--color-border));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-card {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

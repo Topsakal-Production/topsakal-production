@@ -2,9 +2,9 @@
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
 import ServiceCard from "../cards/ServiceCard.astro";
-import { SERVICES } from "../../data/services";
+import { services } from "../../data/services";
 
-const preview = SERVICES.slice(0, 6);
+const preview = services.slice(0, 6);
 ---
 
 <section class="container-cinematic py-28 md:py-40" aria-labelledby="services-heading" id="services">
